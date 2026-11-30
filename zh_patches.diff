@@ -41,7 +41,7 @@ diff --git a/crates/ui-egui/src/macro_editor.rs b/crates/ui-egui/src/macro_edito
 index 2dc52ed..49ffe11 100644
 --- a/crates/ui-egui/src/macro_editor.rs
 +++ b/crates/ui-egui/src/macro_editor.rs
-@@ -1142,18 +1142,21 @@ fn prompts(app: &mut SheetApp, ctx: &egui::Context, ed: &mut Editor, open: &mut
+@@ -1144,18 +1144,21 @@ fn prompts(app: &mut SheetApp, ctx: &egui::Context, ed: &mut Editor, open: &mut
      }
      if ed.ask_close {
          let mut answer: Option<Option<bool>> = None;
@@ -54,8 +54,8 @@ index 2dc52ed..49ffe11 100644
 +            ui.label(egui::RichText::new(body.as_str()).strong());
              ui.add_space(8.0);
              ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
--                if ui.button("Cancel").clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-+                if ui.button(lang.tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+-                if ui.button("Cancel").clicked() || crate::framework::escape_pressed(ui.ctx()) {
++                if ui.button(lang.tr("Cancel")).clicked() || crate::framework::escape_pressed(ui.ctx()) {
                      answer = Some(None);
                  }
 -                if ui.button("Don't Save").clicked() {
